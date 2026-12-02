@@ -11,11 +11,15 @@ const els = {
   profileTitle: document.getElementById('profile-title'),
   profileTagline: document.getElementById('profile-tagline'),
   contactRow: document.getElementById('contact-row'),
+  summarySection: document.getElementById('section-summary'),
   summaryText: document.getElementById('summary-text'),
-  experienceList: document.getElementById('experience-list'),
+  projectsSection: document.getElementById('section-projects'),
   projectsList: document.getElementById('projects-list'),
+  educationSection: document.getElementById('section-education'),
   educationList: document.getElementById('education-list'),
+  skillsSection: document.getElementById('section-skills'),
   skillsGrid: document.getElementById('skills-grid'),
+  certificationsSection: document.getElementById('section-certifications'),
   certificationsList: document.getElementById('certifications-list'),
   assistantName: document.getElementById('assistant-name'),
   chatMessages: document.getElementById('chat-messages'),
@@ -81,6 +85,12 @@ function formatAssistantMarkdown(rawText) {
   return htmlParts.join('') || '<p></p>';
 }
 
+function toggleSection(sectionEl, hasItems) {
+  if (sectionEl) {
+    sectionEl.hidden = !hasItems;
+  }
+}
+
 function renderCv(cv) {
   document.title = `${cv.profile.name} — Interactive CV & AI Assistant`;
   els.availabilityText.textContent = cv.profile.availability || cv.profile.location;
@@ -108,25 +118,12 @@ function renderCv(cv) {
   }
   els.contactRow.innerHTML = contactItems.join('');
 
-  els.summaryText.textContent = cv.summary;
+  toggleSection(els.summarySection, Boolean(cv.summary?.trim()));
+  els.summaryText.textContent = cv.summary || '';
 
-  els.experienceList.innerHTML = (cv.experience || [])
-    .map(
-      (item) => `
-      <div class="entry-card">
-        <div class="entry-header">
-          <h3 class="entry-title">${escapeHtml(item.role)}</h3>
-          <span class="entry-period">${escapeHtml(item.period)}</span>
-        </div>
-        <p class="entry-subtitle">${escapeHtml(item.company)}${item.location ? ` · ${escapeHtml(item.location)}` : ''}</p>
-        <ul class="entry-bullets">
-          ${(item.highlights || []).map((bullet) => `<li>${escapeHtml(bullet)}</li>`).join('')}
-        </ul>
-      </div>`
-    )
-    .join('');
-
-  els.projectsList.innerHTML = (cv.projects || [])
+  const projects = cv.projects || [];
+  toggleSection(els.projectsSection, projects.length > 0);
+  els.projectsList.innerHTML = projects
     .map(
       (proj) => `
       <div class="project-card">
@@ -143,7 +140,9 @@ function renderCv(cv) {
     )
     .join('');
 
-  els.educationList.innerHTML = (cv.education || [])
+  const education = cv.education || [];
+  toggleSection(els.educationSection, education.length > 0);
+  els.educationList.innerHTML = education
     .map(
       (edu) => `
       <div class="entry-card">
@@ -163,7 +162,9 @@ function renderCv(cv) {
     )
     .join('');
 
-  els.skillsGrid.innerHTML = (cv.skills || [])
+  const skills = cv.skills || [];
+  toggleSection(els.skillsSection, skills.length > 0);
+  els.skillsGrid.innerHTML = skills
     .map(
       (group) => `
       <div class="skill-group">
@@ -175,7 +176,9 @@ function renderCv(cv) {
     )
     .join('');
 
-  els.certificationsList.innerHTML = (cv.certifications || [])
+  const certifications = cv.certifications || [];
+  toggleSection(els.certificationsSection, certifications.length > 0);
+  els.certificationsList.innerHTML = certifications
     .map(
       (cert) => `
       <li class="cert-item">
