@@ -1,0 +1,145 @@
+{
+  "profile": {
+    "name": "Deniz Kaya",
+    "initials": "DK",
+    "title": "Management Information Systems Undergraduate",
+    "tagline": "Bridging business strategy, data analytics, and modern web systems.",
+    "location": "Istanbul, Turkey",
+    "availability": "Open to Summer 2027 Business Analyst, Product & Data Internships",
+    "email": "deniz.kaya@example.edu",
+    "phone": "+90 (555) 012 34 56",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/denizkaya-mis"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/denizkaya-mis"
+      },
+      {
+        "label": "Portfolio",
+        "url": "https://mis-render-homework.onrender.com"
+      }
+    ]
+  },
+  "summary": "Detail-oriented Management Information Systems (MIS) undergraduate passionate about transforming operational data into actionable business decisions. Experienced in SQL database modeling, Power BI & Tableau dashboarding, ERP workflow analysis, and full-stack web prototyping with Node.js and Python. Thrives at the intersection of stakeholders and engineering teams.",
+  "education": [
+    {
+      "institution": "Bosphorus University (Sample University)",
+      "degree": "B.S. in Management Information Systems",
+      "period": "2023 – 2027 (Expected)",
+      "location": "Istanbul, Turkey",
+      "gpa": "3.68 / 4.00 — High Honor Roll",
+      "coursework": [
+        "Database Management Systems (SQL & Normalization)",
+        "Systems Analysis & Design",
+        "Enterprise Resource Planning (ERP)",
+        "Business Intelligence & Data Mining",
+        "Web Application Development",
+        "IT Project Management"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Business Intelligence & Data Analytics Intern",
+      "company": "Anatolia Retail Group",
+      "location": "Istanbul, Turkey",
+      "period": "Jun 2026 – Sep 2026",
+      "highlights": [
+        "Built 4 interactive Power BI dashboards tracking daily store KPIs, inventory turnover, and regional sales across 35 retail locations, reducing weekly reporting prep time by 60%.",
+        "Wrote and optimized PostgreSQL queries to reconcile POS and warehouse stock records, uncovering data discrepancies worth 4.2% of monthly inventory variance.",
+        "Collaborated with supply chain managers to document As-Is / To-Be replenishment workflows in BPMN 2.0."
+      ]
+    },
+    {
+      "role": "Undergraduate Research & Teaching Assistant — Database Systems",
+      "company": "Department of Management Information Systems",
+      "location": "Istanbul, Turkey",
+      "period": "Oct 2025 – Present",
+      "highlights": [
+        "Guided 80+ sophomore students during weekly SQL lab sessions covering ER modeling, complex joins, indexing, and views.",
+        "Co-authored a hands-on case study dataset modeling an e-commerce order fulfillment database."
+      ]
+    },
+    {
+      "role": "Digital Operations Coordinator (Part-Time)",
+      "company": "Campus Innovation & Entrepreneurship Club",
+      "location": "Istanbul, Turkey",
+      "period": "Sep 2024 – Jun 2025",
+      "highlights": [
+        "Managed CRM registration pipelines and automated event feedback forms for 12 industry speaker events totaling 1,400+ attendees.",
+        "Analyzed attendee engagement metrics in Excel and Python (pandas) to boost repeat attendance by 28%."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI-Powered Interactive CV & Recruiter Assistant",
+      "period": "Dec 2026",
+      "description": "Designed and deployed a full-stack personal resume platform featuring a grounded Gemini AI chatbot that answers recruiter questions in real time with streaming responses and multi-turn memory.",
+      "tech": ["Node.js", "Express", "Google Gemini API", "SSE Streaming", "Render"],
+      "outcome": "Single-JSON architecture powering both the responsive web CV and the AI assistant's grounded context."
+    },
+    {
+      "name": "Retail Demand Forecasting & Inventory Dashboard",
+      "period": "Spring 2026",
+      "description": "Developed an end-to-end analytics pipeline forecasting weekly SKU demand using Python and scikit-learn, visualized through an executive Power BI report with automated reorder alerts.",
+      "tech": ["Python", "pandas", "scikit-learn", "PostgreSQL", "Power BI"],
+      "outcome": "Simulated a 14% reduction in stockout events across top-selling seasonal categories."
+    },
+    {
+      "name": "Mini-ERP Order & Supplier Portal",
+      "period": "Fall 2025",
+      "description": "Architected a normalized relational database (11 tables in 3NF) and web interface for small-business purchase orders, supplier evaluation scorecards, and invoice status tracking.",
+      "tech": ["PostgreSQL", "HTML/CSS/JS", "REST API", "BPMN 2.0"],
+      "outcome": "Earned top project recognition in Systems Analysis & Design coursework."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Data & Analytics",
+      "items": ["SQL (PostgreSQL, MySQL)", "Power BI (DAX)", "Tableau", "Excel (PivotTables, Power Query)", "Python (pandas, NumPy)", "Data Modeling"]
+    },
+    {
+      "category": "Systems & Business",
+      "items": ["Systems Analysis & Design", "BPMN 2.0", "ERP Concepts (SAP S/4HANA basics)", "Agile / Scrum", "KPI & Dashboard Design", "Requirements Gathering"]
+    },
+    {
+      "category": "Web & Engineering",
+      "items": ["JavaScript (ES6+)", "Node.js & Express", "HTML5 & CSS3", "REST APIs", "Git & GitHub", "Cloud Deployment (Render)"]
+    },
+    {
+      "category": "Languages",
+      "items": ["Turkish (Native)", "English (Fluent — C1)", "German (Elementary — A2)"]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Microsoft Certified: Power BI Data Analyst Associate (PL-300 Prep)",
+      "issuer": "Microsoft Learn",
+      "year": "2026"
+    },
+    {
+      "name": "Google Data Analytics Professional Certificate",
+      "issuer": "Coursera / Google",
+      "year": "2025"
+    },
+    {
+      "name": "SQL for Data Science & Business Analysis",
+      "issuer": "DataCamp",
+      "year": "2025"
+    }
+  ],
+  "chatbot": {
+    "assistantName": "Deniz's CV Assistant",
+    "welcomeMessage": "Hi! I'm an AI assistant trained on Deniz Kaya's resume. Ask me anything about their MIS background, internship experience, technical skills, projects, or role fit.",
+    "suggestedQuestions": [
+      "Give me a 30-second summary of Deniz's background",
+      "What data analytics & BI tools does Deniz know?",
+      "Tell me about the Retail Demand Forecasting project",
+      "Would Deniz be a strong Business Analyst intern?"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "mis-render-homework",
+  "version": "1.0.0",
+  "description": "Chatbot-supported interactive CV/Resume web application powered by Google Gemini and deployed on Render.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^2.3.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

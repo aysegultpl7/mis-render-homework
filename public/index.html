@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive CV &amp; AI Resume Assistant</title>
+  <meta
+    name="description"
+    content="Interactive Management Information Systems CV/Resume powered by a live Google Gemini AI assistant."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="availability-text" class="availability-text">Loading profile...</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">&#9790;</span>
+          <span class="btn-label">Dark</span>
+        </button>
+        <button id="print-btn" class="btn btn-ghost" type="button">
+          <span aria-hidden="true">&#128424;</span>
+          <span class="btn-label">Save PDF</span>
+        </button>
+        <button id="focus-chat-btn" class="btn btn-primary" type="button">
+          <span aria-hidden="true">&#10024;</span>
+          <span>Ask AI About Me</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Interactive CV Document -->
+    <article class="cv-sheet" id="cv-sheet" aria-label="Curriculum Vitae">
+      <section class="cv-hero">
+        <div class="hero-identity">
+          <div id="avatar-initials" class="avatar-badge" aria-hidden="true">--</div>
+          <div>
+            <h1 id="profile-name" class="profile-name">Loading...</h1>
+            <p id="profile-title" class="profile-title"></p>
+            <p id="profile-tagline" class="profile-tagline"></p>
+          </div>
+        </div>
+        <div id="contact-row" class="contact-row"></div>
+      </section>
+
+      <section class="cv-section" id="section-summary">
+        <h2 class="section-heading">Profile Summary</h2>
+        <p id="summary-text" class="summary-text"></p>
+      </section>
+
+      <section class="cv-section" id="section-experience">
+        <h2 class="section-heading">Experience</h2>
+        <div id="experience-list" class="timeline-list"></div>
+      </section>
+
+      <section class="cv-section" id="section-projects">
+        <h2 class="section-heading">Selected Projects</h2>
+        <div id="projects-list" class="projects-grid"></div>
+      </section>
+
+      <section class="cv-section" id="section-education">
+        <h2 class="section-heading">Education</h2>
+        <div id="education-list" class="timeline-list"></div>
+      </section>
+
+      <section class="cv-section" id="section-skills">
+        <h2 class="section-heading">Skills &amp; Competencies</h2>
+        <div id="skills-grid" class="skills-grid"></div>
+      </section>
+
+      <section class="cv-section" id="section-certifications">
+        <h2 class="section-heading">Certifications</h2>
+        <ul id="certifications-list" class="cert-list"></ul>
+      </section>
+
+      <footer class="cv-footer no-print">
+        <span>Customize this CV by editing <code>data/cv.json</code> — both the page and AI assistant update automatically.</span>
+      </footer>
+    </article>
+
+    <!-- Right Column: Sticky AI Chatbot Panel (Drawer on Mobile) -->
+    <aside class="chat-panel no-print" id="chat-panel" aria-label="AI CV Assistant">
+      <div class="chat-header">
+        <div class="chat-header-title">
+          <div class="chat-avatar" aria-hidden="true">&#10024;</div>
+          <div>
+            <h2 id="assistant-name" class="assistant-name">CV Assistant</h2>
+            <p class="assistant-meta">
+              <span class="live-indicator" aria-hidden="true"></span>
+              Powered by Google Gemini
+            </p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button id="reset-chat-btn" class="icon-btn" type="button" title="Start a new conversation" aria-label="Reset conversation">
+            &#8635;
+          </button>
+          <button id="close-chat-btn" class="icon-btn mobile-only" type="button" title="Close chat" aria-label="Close chat">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+      <div id="suggested-questions" class="suggested-questions" aria-label="Suggested questions"></div>
+
+      <form id="chat-form" class="chat-form">
+        <label for="chat-input" class="sr-only">Ask a question about this CV</label>
+        <textarea
+          id="chat-input"
+          class="chat-input"
+          rows="1"
+          maxlength="1000"
+          placeholder="Ask about skills, projects, GPA, or role fit..."
+          required
+        ></textarea>
+        <button id="chat-send-btn" class="send-btn" type="submit" aria-label="Send message">
+          <span>Send</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Mobile Floating Chat Toggle -->
+  <button id="mobile-chat-fab" class="mobile-fab no-print" type="button" aria-label="Open AI CV Assistant">
+    <span aria-hidden="true">&#10024;</span>
+    <span>Ask AI</span>
+  </button>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
