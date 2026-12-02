@@ -2,6 +2,9 @@
 
 A modern, single-service **Management Information Systems (MIS)** CV/Resume web application powered by **Google Gemini (`gemini-3.5-flash-lite` with automatic `gemini-3.8-flash` fallback)** and deployed on **Render**.
 
+- **Live Demo**: [https://mis-render-homework-ihmb.onrender.com](https://mis-render-homework-ihmb.onrender.com)
+- **Repository**: [https://github.com/aysegultpl7/mis-render-homework](https://github.com/aysegultpl7/mis-render-homework)
+
 ## Features
 
 - **Single Source of Truth (`data/cv.json`)**: Edit one JSON file to update both the visual CV webpage and the AI chatbot's grounded knowledge base.
